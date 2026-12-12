@@ -54,6 +54,8 @@ cd pieblock-compose
 - **验收**：4 个全新子智能体独立验收全部 PASS；全模块 clean build
   **764 tests / 0 failures / 0 skipped**；10 份 golden 经
   `tools/golden/bin/refresh_all.dart --check` 确认与当前 Dart 实现一致。
+- **验证截图**：`screenshots/` 保存了 home / settings / 三类向导 / code / music 的
+  实机启动截图（由独立验收子智能体在 1280×862 窗口下抓取）。
 
 尚未完成（后续里程碑）：
 
