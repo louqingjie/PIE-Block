@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
   <title>PIE-Block — 参数填好，固件到手</title>
-  <meta name="description" content="PIE-Block 是面向 W.PIE RoboMaster 校内赛的分步式机器人配置与固件生成工具：按步骤描述硬件，生成 STC32G C 代码，内置离线 SDCC C251 工具链，免驱 USB-HID 一键烧录。Windows 与 Linux 桌面版均已提供。" />
+  <meta name="description" content="PIE-Block 面向 W.PIE RoboMaster 校内赛，用分步填参数的方式生成 STC32G C 代码；安装包内置离线 SDCC C251 工具链，通过免驱 USB-HID 烧录。Windows 与 Linux 均有桌面版。" />
   <link rel="canonical" href="https://pieblock.asia/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PIE-Block" />
   <meta property="og:url" content="https://pieblock.asia/" />
   <meta property="og:title" content="PIE-Block — 参数填好，固件到手" />
-  <meta property="og:description" content="面向 W.PIE RoboMaster 校内赛的分步式机器人配置与固件生成工具：按步骤描述硬件，生成 STC32G C 代码，内置离线 SDCC C251 工具链，免驱 USB-HID 一键烧录。" />
+  <meta property="og:description" content="PIE-Block 面向 W.PIE RoboMaster 校内赛，用分步填参数的方式生成 STC32G C 代码；安装包内置离线 SDCC C251 工具链，通过免驱 USB-HID 烧录。" />
   <meta property="og:image" content="https://pieblock.asia/assets/icon.png" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
@@ -84,8 +84,8 @@
           </div>
 
           <div class="hero__desc enter" style="--enter-delay: 0.16s">
-            <p class="t-body-loose">PIE-Block 面向 W.PIE RoboMaster 校内赛，是运行在 Windows 与 Linux 桌面上的分步式机器人配置与固件生成工具。</p>
-            <p class="t-body-loose">把引脚、通道、速度、动作拆成可以照做的步骤，确认后即生成可编译的 STC32G C 代码——内置离线工具链，免驱 USB-HID 一键烧录。外部 AI 与脚本能校验、能生成代码、能提交改动提案，但工程文件最后写不写由你在应用里拍板。</p>
+            <p class="t-body-loose">PIE-Block 面向 W.PIE RoboMaster 校内赛，是可在 Windows 与 Linux 桌面上运行的分步式机器人配置与固件生成工具。</p>
+            <p class="t-body-loose">引脚、通道、速度、动作都拆成能照着填的步骤，确认后生成可编译的 STC32G C 代码；内置离线工具链，免驱 USB-HID 一键烧录。外部 AI 和脚本能校验、能生成代码，也能提交改动提案，但工程文件最后写不写，由你在应用里确认。</p>
           </div>
 
           <div class="hero__actions enter" style="--enter-delay: 0.24s">
@@ -118,7 +118,7 @@
             <span>正在启动在线体验…</span>
           </div>
           <div class="hero__app-note" data-app-note>
-            <p class="hero__app-note-text">在线体验没能及时加载出来，可能是网络太慢或者浏览器不支持。</p>
+            <p class="hero__app-note-text">在线体验还没加载出来。可能是网络慢，也可能是浏览器不支持。</p>
             <button class="hero__app-retry" type="button" data-app-retry>重试</button>
           </div>
         </div>
@@ -133,8 +133,8 @@
           <h2 class="t-heading1 statement__title"><span class="t-brandword">PIE-Block</span> 让第一次接触单片机的同学也能配出机器人</h2>
           <div class="statement__lead">
             <p class="t-body-loose">机器人代码的门槛往往不在控制逻辑，而在寄存器、引脚复用和那一串点不亮的初始化。</p>
-            <p class="t-body-loose">PIE-Block 把这些拆成可以照做的步骤：按硬件方案填参数，生成前先做静态校验，确认后交给内置工具链编译，再通过免驱 USB-HID 写进主控板。</p>
-            <p class="t-body-loose">1.9.0 起外部 AI 与脚本也能参与改配置，但每次写入都要你在应用里确认；1.10.0 起车体固件还带断链保护，链路一断就停止动作。</p>
+            <p class="t-body-loose">PIE-Block 把这些事拆成一项项要填的参数：按硬件方案填好，生成前先做静态校验，确认后交给内置工具链编译，最后用免驱 USB-HID 写进主控板。</p>
+            <p class="t-body-loose">1.9.0 起，外部 AI 和脚本也能参与改配置，不过每次写入都要你在应用里确认；1.10.0 的车体固件加入了断链保护，链路一断就停止动作。</p>
           </div>
         </div>
 
@@ -145,7 +145,7 @@
             </div>
             <h3 class="t-title card__title">分步向导</h3>
             <span class="eyebrow card__eyebrow">Step by step</span>
-            <p class="card__body">四类工程按机器人结构分页配置，每个字段都标注单位与建议区间，编辑后 500ms 自动保存。填完就是一份能编译的工程，不需要先学会 C 语言。</p>
+            <p class="card__body">四类工程都按机器人结构分页，字段都标了单位和建议区间，编辑后 500ms 自动保存。填完就是一份能编译的工程，不用先学会 C 语言。</p>
           </div>
 
           <div class="card reveal">
@@ -154,7 +154,7 @@
             </div>
             <h3 class="t-title card__title">静态校验</h3>
             <span class="eyebrow card__eyebrow">Static validation</span>
-            <p class="card__body">引脚占用、按键冲突、取值范围与跨页/跨模式一致性在生成前一次性扫完，每条问题都能点回它所在的字段。错误清零才放行。</p>
+            <p class="card__body">生成前会一次性扫过引脚占用、按键冲突、取值范围，以及跨页和跨模式的一致性；每条问题都能点回它所在的字段。有错误就不让生成代码。</p>
           </div>
 
           <div class="card reveal">
@@ -163,7 +163,7 @@
             </div>
             <h3 class="t-title card__title">内置离线工具链</h3>
             <span class="eyebrow card__eyebrow">Offline toolchain</span>
-            <p class="card__body">Windows 与 Linux 包都内置 SDCC C251 与固件模板，首次使用释放到本地目录并校验版本与哈希，全程不联网；也可切到本机 Keil 做全量构建。</p>
+            <p class="card__body">Windows 和 Linux 包都内置 SDCC C251 和固件模板，第一次用时解压到本地目录，核对版本与哈希，全程不联网；也可以切到本机 Keil 做全量构建。</p>
           </div>
 
           <div class="card reveal">
@@ -172,7 +172,7 @@
             </div>
             <h3 class="t-title card__title">AI 提案与命令行</h3>
             <span class="eyebrow card__eyebrow">AI proposal &amp; CLI</span>
-            <p class="card__body">外部 AI 用「pieblock-cli propose」提交改动，应用里逐字段看差异、由你确认才写入；应用始终是唯一写者，应用后 6 秒内可撤销。CLI 随安装包附带，不需要 Dart SDK。</p>
+            <p class="card__body">外部 AI 用「pieblock-cli propose」提交改动，你在应用里逐字段看差异，确认后才写入。工程文件始终只由应用写，应用后 6 秒内还能撤销；CLI 随安装包附带，不需要 Dart SDK。</p>
           </div>
 
           <div class="card reveal">
@@ -181,7 +181,7 @@
             </div>
             <h3 class="t-title card__title">动作表与十路回传</h3>
             <span class="eyebrow card__eyebrow">Action table &amp; telemetry</span>
-            <p class="card__body">工程动作表用一个按键循环切档，每档是一列完整输出，带上一档键与越界重复开关，切档用蜂鸣器按音高提示。主循环把十路引脚输出回传手柄，舵机角度与电机 duty 直接显示。</p>
+            <p class="card__body">工程动作表用一个按键循环切档，每档是一整列输出，可以配上一档键，也能设置越界后是否重复；切档时蜂鸣器按音高提示。主循环把十路引脚的输出回传手柄，舵机角度和电机 duty 都能直接看到。</p>
           </div>
 
           <div class="card reveal">
@@ -190,7 +190,7 @@
             </div>
             <h3 class="t-title card__title">无线链路与断链保护</h3>
             <span class="eyebrow card__eyebrow">Radio link</span>
-            <p class="card__body">250 kbps / 25 Hz 链路，初始化后回读寄存器校验；150 ms 收不到控制帧就把控制量清零，避免断链后按最后一帧继续动作。配套手柄固件与车体固件同版提供、必须成对升级。</p>
+            <p class="card__body">链路跑在 250 kbps / 25 Hz，初始化后会回读寄存器做校验；150 ms 收不到控制帧就把控制量清零，不会按最后一帧继续动作。配套手柄固件和车体固件同版发布，必须成对升级。</p>
           </div>
         </div>
 
@@ -207,7 +207,7 @@
         <div class="section__head section__head--start">
           <span class="badge"><span class="badge__inner">工作流</span></span>
           <h2 class="t-heading1">从填参数到固件上板</h2>
-          <p class="t-body-loose section__lead">四段流水线，每一段都能单独停下检查。</p>
+          <p class="t-body-loose section__lead">四段流水线，每一步都能停下来单独检查。</p>
         </div>
 
         <div class="detail reveal">
@@ -215,11 +215,11 @@
             <span class="detail__index">01</span>
             <h3 class="t-heading2 detail__title">按步骤描述硬件</h3>
             <div class="detail__body">
-              <p>向导按机器人结构分页：遥控器与底盘、云台与拨弹、控制与摩擦轮。引脚分配、通道号、速度、按键用途都是带范围提示的字段，改几个参数就能适配另一套硬件方案。</p>
+              <p>向导按机器人结构分页：遥控器与底盘、云台与拨弹、控制与摩擦轮。引脚分配、通道号、速度、按键用途这些字段都标了范围和提示，换一套硬件方案，改几个参数就行。</p>
               <ul class="detail__points">
                 <li>步兵 6 步、工程 7 步、调试 4 步、音乐 4 步</li>
-                <li>字段带单位与建议区间，越界即时提示；底盘与云台灵敏度可调</li>
-                <li>工程文件 500ms 防抖自动保存，跨页共享的配置在摘要页统一复核</li>
+                <li>字段带单位和建议区间，越界会当场提示；底盘与云台的灵敏度可调</li>
+                <li>工程文件在最后一次修改后 500ms 自动保存，跨页共用的配置在摘要页集中核对</li>
               </ul>
             </div>
           </div>
@@ -234,11 +234,11 @@
             <span class="detail__index">02</span>
             <h3 class="t-heading2 detail__title">生成前先把问题拦下来</h3>
             <div class="detail__body">
-              <p>摘要页会把整份配置扫一遍：引脚是否被两个外设抢用、按键是否重复绑定、速度是否落在可用区间、摩擦轮占空比是否落在 500–800 内；工程项目的 1–4 组模式各自单独校验。</p>
+              <p>摘要页会把整份配置扫一遍：有没有两个外设抢同一个引脚、按键有没有重复绑定、速度在不在可用区间、摩擦轮占空比在不在 500–800 之间；工程项目的 1–4 组模式，每组还要单独校验。</p>
               <ul class="detail__points">
-                <li>错误清零后才允许生成代码</li>
-                <li>警告给出具体的调参建议，而不是只报不合规</li>
-                <li>每条问题点一下就跳回它所在的字段</li>
+                <li>有错误就不允许生成代码</li>
+                <li>警告会给出具体的调参建议，而不只是标一句不合规</li>
+                <li>每条问题点一下就能跳回对应字段</li>
               </ul>
             </div>
           </div>
@@ -253,12 +253,12 @@
             <span class="detail__index">03</span>
             <h3 class="t-heading2 detail__title">生成可编译的 C 代码</h3>
             <div class="detail__body">
-              <p>前面填的每一项都会落到同一份 main.c 上：引脚与 PWM 角色、按键映射、速度区间按你的硬件方案展开，生成规则集中在一处，配置和代码一一对应。</p>
+              <p>前面填的每一项都会落到同一份 main.c：引脚和 PWM 角色、按键映射、速度区间按你的硬件方案展开，生成规则集中在一处，配置和代码一一对应。</p>
               <ul class="detail__points">
                 <li>只读实时生成，带行号与 C 语法高亮，可搜索、可整段复制</li>
-                <li>桌面版可切到「汇编」：内置 SDCC 现场构建后看 main.rst，地址、机器码、汇编与 C 锚点逐句对照</li>
-                <li>构建结果按内容哈希复用，库目标文件按工具链与固件指纹增量复用</li>
-                <li>一键导出 main.c，HEX 校验后导出；烧录需要 USB-HID，在桌面版完成</li>
+                <li>桌面版可以切到「汇编」，用内置 SDCC 当场构建一次，看 main.rst：地址、机器码、汇编和 C 语句按源码行锚点逐句对照</li>
+                <li>构建结果按内容哈希复用，库目标文件按工具链和固件的指纹增量复用</li>
+                <li>可以一键导出 main.c；HEX 通过校验后再导出。烧录要用 USB-HID，只能在桌面版做</li>
               </ul>
             </div>
           </div>
@@ -273,11 +273,11 @@
             <span class="detail__index">04</span>
             <h3 class="t-heading2 detail__title">音乐也能烧进去</h3>
             <div class="detail__body">
-              <p>音乐项目提供原生钢琴卷帘：选择、画笔、删除、平移四种工具，吸附精度从 1/4 一直到三连音与 1/32。导入 MIDI 会自动挑出旋律轨道；写完在应用内试听，再生成 P33 无源蜂鸣器的单音固件。桌面版编译出的固件还会在 128×64 OLED 上滚动显示五线谱。</p>
+              <p>音乐项目自带钢琴卷帘：有选择、画笔、删除、平移四种工具，吸附精度从 1/4 到三连音、1/32。导入 MIDI 会自动挑出旋律轨道；写完能在应用里试听，再生成 P33 无源蜂鸣器的单音固件。桌面版编译出的固件还会在 128×64 OLED 上滚动显示五线谱。</p>
               <ul class="detail__points">
-                <li>MIDI 导入导出；重叠音符按「取高音 / 取低音 / 取最近音阶」裁决，也可让新音符打断</li>
-                <li>速度、拍号与 15 个调号按 Tick 编排，支持循环预览</li>
-                <li>Ctrl+A / C / V 全选与复制粘贴，多选后可整组平移；所有音符都可编辑、可发声</li>
+                <li>可以导入导出 MIDI；重叠的音符按「取高音 / 取低音 / 取最近音阶」裁决，也可以让新音符打断旧的</li>
+                <li>速度、拍号和 15 个调号按 Tick 编排，支持循环预览</li>
+                <li>Ctrl+A / C / V 全选和复制粘贴，多选以后可以整组平移；所有音符都能编辑、能发声</li>
               </ul>
             </div>
           </div>
@@ -295,7 +295,7 @@
         <div class="section__head section__head--start">
           <span class="badge"><span class="badge__inner">项目类型</span></span>
           <h2 class="t-heading1">四种项目，对应四类任务</h2>
-          <p class="t-body-loose section__lead">新建项目时选一种，向导会按它的步骤链往下走。</p>
+          <p class="t-body-loose section__lead">新建项目时选一种，向导会按它自己的步骤往下走。</p>
         </div>
 
         <div class="kinds reveal">
@@ -312,7 +312,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">四轮底盘、云台轴、拨弹电机与摩擦轮一页配完，PWM 与引脚角色由配置自动推导；摩擦轮按 500 启动、1000 ms 激活、±1 斜坡的安全栈控制。</p>
+            <p class="kind__note">四轮底盘、云台轴、拨弹电机和摩擦轮都在向导里逐项填完，PWM 和引脚角色由配置自动推导；摩擦轮按 500 启动、1000 ms 激活、±1 斜坡这一套安全流程控制。</p>
           </div>
 
           <div class="kind">
@@ -329,7 +329,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">1–4 组独立控制模式，每组单独编排动作映射与切换键；P60/P62/P64/P66/P74–P77/MP03/MP74 任一输出脚可作摩擦轮，多脚共享油门、各自配置满油上限。</p>
+            <p class="kind__note">可以配 1–4 组独立控制模式，每组单独编排动作映射和切换键；P60/P62/P64/P66/P74–P77/MP03/MP74 任意一个输出脚都能当摩擦轮，多个脚共享油门，各自设满油上限。</p>
           </div>
 
           <div class="kind">
@@ -343,7 +343,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">十路引脚的启停、排序与复制，序列跑完自动回到第 1 项循环执行，提示音逐项提示进度；摩擦轮测试项直接填目标占空比。</p>
+            <p class="kind__note">十路引脚可以启停、排序、复制；序列跑完会自动回到第 1 项继续循环，提示音一项一项报进度；摩擦轮测试项直接填目标占空比。</p>
           </div>
 
           <div class="kind">
@@ -357,7 +357,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">原生钢琴卷帘编排旋律，导入导出 MIDI，生成 P33 蜂鸣器单音固件；桌面版编译出的固件在 OLED 上滚动显示五线谱与调号。</p>
+            <p class="kind__note">用原生钢琴卷帘编旋律，可以导入导出 MIDI，生成 P33 蜂鸣器单音固件；桌面版编译出的固件会在 OLED 上滚动显示五线谱和调号。</p>
           </div>
         </div>
       </div>
@@ -375,7 +375,7 @@
           <div class="start__card">
             <div class="start__head">
               <h3 class="t-heading2">下载桌面版</h3>
-              <p class="t-caption t-description">Windows 10/11 x64 与 Linux x64。两种包都内置 SDCC C251 工具链与固件模板，装完或解压即可编译、烧录，不需要另外配环境变量。单文件便携版与免安装 zip 在 Release 附件里；网页版只能配置与看 C 代码，汇编与烧录只在桌面版完成。</p>
+              <p class="t-caption t-description">有 Windows 10/11 x64 和 Linux x64 两个版本。两种包都内置 SDCC C251 工具链与固件模板，装好或解压就能编译、烧录，不用另外配环境变量。单文件便携版和免安装 zip 放在 Release 附件里。网页版只能配置、查看 C 代码，汇编和烧录得在桌面版完成。</p>
             </div>
             <div class="start__cmd">
               <code>PIEBlock-windows-setup.exe</code>
@@ -393,7 +393,7 @@
           <div class="start__card">
             <div class="start__head">
               <h3 class="t-heading2">从源码构建</h3>
-              <p class="t-caption t-description">获取完整源码，配置 Flutter stable 后构建桌面版；仓库内同时包含 SDCC C251 工具链的构建与暂存脚本。</p>
+              <p class="t-caption t-description">拉完整源码，装好 Flutter stable 就能构建桌面版；仓库里也带了 SDCC C251 工具链的构建和暂存脚本。</p>
             </div>
             <div class="start__cmd">
               <code><span class="terminal__prompt">$</span>git clone https://github.com/louqingjie/PIE-Block.git</code>
@@ -424,7 +424,7 @@
               </button>
             </div>
             <div class="start__foot">
-              <span>Windows 需要 Flutter stable 与桌面构建工具链；Linux 首次构建会先编译 sdcc-c251 子模块。</span>
+              <span>Windows 需要 Flutter stable 和桌面构建工具链；Linux 第一次构建会先编译 sdcc-c251 子模块。</span>
             </div>
           </div>
         </div>
@@ -436,7 +436,7 @@
       <div class="closing__grid" aria-hidden="true"><canvas id="closing-grid"></canvas></div>
       <div class="container closing__inner">
         <h2 class="t-heading1">加入 PIE-Block 开源生态</h2>
-        <p class="t-body-loose closing__lead">PIE-Block 会随校内赛继续迭代：工程格式 23 可以直接打开 17–22 的旧工程，旧版打开新存档会明确提示升级、不会静默丢字段。欢迎在 Issue 里提需求、报问题，或者直接提交 Pull Request。</p>
+        <p class="t-body-loose closing__lead">PIE-Block 会跟着校内赛继续改：工程格式 23 能直接打开 17–22 的旧工程，旧版打开新存档时会明确提示升级，不会悄悄丢掉字段。有需求、有问题，欢迎到 Issue 里提，也欢迎直接提 Pull Request。</p>
         <div class="closing__actions">
           <a class="btn btn--primary" href="https://github.com/louqingjie/PIE-Block" target="_blank" rel="noopener">查看 GitHub</a>
           <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block/tree/main/docs" target="_blank" rel="noopener">项目文档</a>
