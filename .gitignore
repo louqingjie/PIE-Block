@@ -231,3 +231,6 @@ app.*.map.json
 /workbuddy-expert/*.zip
 *.pieproj.proposed
 *.pieproj.proposed.result
+
+# command-code 工具在仓库里写的本地偏好文件
+/.commandcode/
