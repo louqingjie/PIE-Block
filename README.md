@@ -31,7 +31,7 @@ PIE-Block 是面向 W.PIE RoboMaster 校内赛的桌面集成开发环境（Wind
   见 [AI Skills 使用指南](docs/guides/AI-Skills使用指南.md)；其他 AI 工具把
   [安装提示词](docs/guides/agent-skill-install-prompt.md)发给 Agent，它会自己完成安装。
 
-暂不提供云端编译、串口/蓝牙烧录、3D 仿真；AI 接入走命令行 + 提案确认，不内置常驻服务或端口监听。官网嵌了一个 Web 版（只读暗色、默认打开），可以配置项目、看生成的 C 代码（汇编列表仅桌面版），烧录仍然只能在桌面版完成——浏览器里既没有本地工具链也访问不到 USB-HID。Web 版的项目存在浏览器 localStorage 里，导入导出走文件上传下载。USB-HID 烧录在 Windows 直接可用，Linux 需先安装 udev 规则（见烧录指南）；Android 版可配置、编辑与预览，但 Release 包未启用本地编译流水线、不能编译固件，烧录也受固件入场时序限制暂不可用（见 Android 移植文档）。
+暂不提供云端编译、串口/蓝牙烧录、3D 仿真；AI 接入走命令行 + 提案确认，不内置常驻服务或端口监听。官网嵌了一个 Web 版（默认暗色、打开即用），可以配置项目、看生成的 C 代码（汇编列表仅桌面版），烧录仍然只能在桌面版完成——浏览器里既没有本地工具链也访问不到 USB-HID。Web 版的项目存在浏览器 localStorage 里，导入导出走文件上传下载。USB-HID 烧录在 Windows 直接可用，Linux 需先安装 udev 规则（见烧录指南）；Android 版可配置、编辑与预览，但 Release 包未启用本地编译流水线、不能编译固件，烧录也受固件入场时序限制暂不可用（见 Android 移植文档）。
 
 ## 项目结构
 
@@ -105,12 +105,17 @@ Workers 托管）。英雄区右列就是 Flutter Web 版：页面加载完之�
 
 ```bash
 tools/build_website.sh      # Windows: tools\build_website.ps1
+ls website/app/main.dart.js # 没有这个文件说明没构建，此时部署会让 /app/ 404
 wrangler deploy
+curl -sI https://pieblock.asia/app/ | head -1  # 部署后应返回 200
 ```
 
 构建脚本做三件事：`flutter build web --base-href /app/ --pwa-strategy=none`、
-把产物拷进 `website/app/`、删掉不会被下载的 `*.symbols`。产物约 38MB 且**不进 git**
+把产物拷进 `website/app/`、删掉不会被下载的 `*.symbols`。产物约 40MB 且**不进 git**
 （`.gitignore` 已忽略 `website/app/`），所以每次改完代码要重新跑一遍脚本再部署。
+**部署前必须确认 `website/app/main.dart.js` 存在**：它不随仓库走，在干净检出里直接
+`wrangler deploy` 只会把静态文件传上去，线上的在线体验会一直是 404（2026-12 的
+线上事故就是这么发生的）。
 
 ### 工作流区的界面截图
 
@@ -122,14 +127,18 @@ wrangler deploy
    键 `pieblock.project:<项目名>.pieproj` 放该 JSON，键 `pieblock.settings` 放
    `{"theme":"dark","recent":["<项目名>.pieproj"],"compiler":"sdcc"}`
 3. 打开 `/app/`，在首页点开那个项目——它就落在 JSON 里
-   `guide_progress.current_step_id` 指定的那一步
-4. 窗口设到 1740×1090（页面会报 1438×901），整屏截图
+   `guide_progress.current_step_id` 指定的那一步（演示工程是格式 17，应用打开后会
+   自动升级并写回格式 23，不影响截图内容）
+4. 把视口设成 1438×901（等价于原来 1740×1090 窗口里页面报出的 1438×901），
+   整屏截图
 5. 转格式：`magick in.png -resize 1440x -quality 82 out.webp`
 
 四份演示项目与图片一一对应：`wizard` 向导「遥控器与底盘」、`review` 检查与摘要、
 `code` 生成代码、`music` 钢琴卷帘。**`review` 那份是故意带错的**（引脚冲突、
 摩擦轮满油占空比超出 500–800、死区超建议值），问题列表才有内容——四份 JSON 由
-`packages/pieblock_core` 的模型构造，改完模型可以照着重生成。
+`packages/pieblock_core` 的模型构造，改完模型可以照着重生成。当前 4 张图是 1.10.0
+（M3E 界面）重拍的；音乐页在 1438 宽会把工具栏挤出滚动条，可以按 1600×1002 拍再
+`-resize 1440x`，仍然输出 1440×902。
 
 「烧录」没有真图：Web 版的这一步是「请用桌面版」引导页，而桌面端的烧录
 进行中状态需要插着真实主控板才出现。所以第三块的配图是生成代码页，文案也相应

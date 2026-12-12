@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
   <title>PIE-Block — 参数填好，固件到手</title>
-  <meta name="description" content="PIE-Block 是面向 W.PIE RoboMaster 校内赛的分步式机器人配置与固件生成工具：按步骤描述硬件，生成 STC32G C 代码，内置离线 SDCC C251 工具链，免驱 USB-HID 一键烧录。" />
+  <meta name="description" content="PIE-Block 是面向 W.PIE RoboMaster 校内赛的分步式机器人配置与固件生成工具：按步骤描述硬件，生成 STC32G C 代码，内置离线 SDCC C251 工具链，免驱 USB-HID 一键烧录。Windows 与 Linux 桌面版均已提供。" />
+  <link rel="canonical" href="https://pieblock.asia/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PIE-Block" />
+  <meta property="og:url" content="https://pieblock.asia/" />
+  <meta property="og:title" content="PIE-Block — 参数填好，固件到手" />
+  <meta property="og:description" content="面向 W.PIE RoboMaster 校内赛的分步式机器人配置与固件生成工具：按步骤描述硬件，生成 STC32G C 代码，内置离线 SDCC C251 工具链，免驱 USB-HID 一键烧录。" />
+  <meta property="og:image" content="https://pieblock.asia/assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>document.documentElement.classList.add("js");</script>
@@ -21,8 +29,8 @@
           <img class="dock__logo" src="assets/icon.png" alt="" />
           <span>PIE-Block</span>
         </a>
-        <!-- hero 的「开发者预览版」滚出视口后滑入，复用页面已有的渐变描边徽章 -->
-        <span class="dock__badge badge" data-dock-badge><span class="badge__inner">开发者预览版</span></span>
+        <!-- hero 的版本徽章滚出视口后滑入，复用页面已有的渐变描边徽章 -->
+        <span class="dock__badge badge" data-dock-badge><span class="badge__inner">PIE-Block v1.10.0</span></span>
       </div>
       <nav class="dock__links" aria-label="主导航">
         <a href="#features">能力</a>
@@ -71,13 +79,13 @@
       <div class="container hero__inner">
         <div class="hero__copy">
           <div class="hero__head">
-            <p class="hero__eyebrow enter" style="--enter-delay: 0s">PIE-Block 开发者预览版</p>
+            <p class="hero__eyebrow enter" style="--enter-delay: 0s">PIE-Block v1.10.0</p>
             <h1 class="t-hero enter" style="--enter-delay: 0.08s">参数填好，固件到手</h1>
           </div>
 
           <div class="hero__desc enter" style="--enter-delay: 0.16s">
-            <p class="t-body-loose">PIE-Block 面向 W.PIE RoboMaster 校内赛，是运行在 Windows 上的分步式机器人配置与固件生成工具。</p>
-            <p class="t-body-loose">把引脚、通道、速度、动作拆成可以照做的步骤，确认后即生成可编译的 STC32G C 代码——内置离线工具链，免驱 USB-HID 一键烧录。</p>
+            <p class="t-body-loose">PIE-Block 面向 W.PIE RoboMaster 校内赛，是运行在 Windows 与 Linux 桌面上的分步式机器人配置与固件生成工具。</p>
+            <p class="t-body-loose">把引脚、通道、速度、动作拆成可以照做的步骤，确认后即生成可编译的 STC32G C 代码——内置离线工具链，免驱 USB-HID 一键烧录。外部 AI 与脚本能校验、能生成代码、能提交改动提案，但工程文件最后写不写由你在应用里拍板。</p>
           </div>
 
           <div class="hero__actions enter" style="--enter-delay: 0.24s">
@@ -85,11 +93,14 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
               下载 Windows 版
             </a>
+            <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block/releases/latest/download/PIEBlock-linux-x64.tar.gz" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              下载 Linux 版
+            </a>
             <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block" target="_blank" rel="noopener">查看源码</a>
-            <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block/tree/main/docs" target="_blank" rel="noopener">项目文档</a>
           </div>
 
-          <p class="hero__meta enter" style="--enter-delay: 0.32s">首个安装包发布于 GitHub · Windows 10/11 x64 · 内置 SDCC C251 工具链</p>
+          <p class="hero__meta enter" style="--enter-delay: 0.32s">1.10.0 · Windows 10/11 x64 · Linux x64 · 内置 SDCC C251 工具链</p>
         </div>
 
         <!-- 在线体验：整块就是 Flutter Web 版本身，没有页签也没有面板外壳。
@@ -123,6 +134,7 @@
           <div class="statement__lead">
             <p class="t-body-loose">机器人代码的门槛往往不在控制逻辑，而在寄存器、引脚复用和那一串点不亮的初始化。</p>
             <p class="t-body-loose">PIE-Block 把这些拆成可以照做的步骤：按硬件方案填参数，生成前先做静态校验，确认后交给内置工具链编译，再通过免驱 USB-HID 写进主控板。</p>
+            <p class="t-body-loose">1.9.0 起外部 AI 与脚本也能参与改配置，但每次写入都要你在应用里确认；1.10.0 起车体固件还带断链保护，链路一断就停止动作。</p>
           </div>
         </div>
 
@@ -133,7 +145,7 @@
             </div>
             <h3 class="t-title card__title">分步向导</h3>
             <span class="eyebrow card__eyebrow">Step by step</span>
-            <p class="card__body">按机器人结构分页配置，每个字段都标注单位与建议区间。填完就是一份能编译的工程，不需要先学会 C 语言。</p>
+            <p class="card__body">四类工程按机器人结构分页配置，每个字段都标注单位与建议区间，编辑后 500ms 自动保存。填完就是一份能编译的工程，不需要先学会 C 语言。</p>
           </div>
 
           <div class="card reveal">
@@ -142,7 +154,7 @@
             </div>
             <h3 class="t-title card__title">静态校验</h3>
             <span class="eyebrow card__eyebrow">Static validation</span>
-            <p class="card__body">引脚占用、按键冲突、取值范围、跨页一致性在生成前一次性检查完，每条问题都能点回它所在的字段。</p>
+            <p class="card__body">引脚占用、按键冲突、取值范围与跨页/跨模式一致性在生成前一次性扫完，每条问题都能点回它所在的字段。错误清零才放行。</p>
           </div>
 
           <div class="card reveal">
@@ -151,8 +163,40 @@
             </div>
             <h3 class="t-title card__title">内置离线工具链</h3>
             <span class="eyebrow card__eyebrow">Offline toolchain</span>
-            <p class="card__body">SDCC C251 与固件模板随安装包发布，首次使用时释放到本地目录并校验版本与哈希，全程不联网。</p>
+            <p class="card__body">Windows 与 Linux 包都内置 SDCC C251 与固件模板，首次使用释放到本地目录并校验版本与哈希，全程不联网；也可切到本机 Keil 做全量构建。</p>
           </div>
+
+          <div class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </div>
+            <h3 class="t-title card__title">AI 提案与命令行</h3>
+            <span class="eyebrow card__eyebrow">AI proposal &amp; CLI</span>
+            <p class="card__body">外部 AI 用「pieblock-cli propose」提交改动，应用里逐字段看差异、由你确认才写入；应用始终是唯一写者，应用后 6 秒内可撤销。CLI 随安装包附带，不需要 Dart SDK。</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
+            </div>
+            <h3 class="t-title card__title">动作表与十路回传</h3>
+            <span class="eyebrow card__eyebrow">Action table &amp; telemetry</span>
+            <p class="card__body">工程动作表用一个按键循环切档，每档是一列完整输出，带上一档键与越界重复开关，切档用蜂鸣器按音高提示。主循环把十路引脚输出回传手柄，舵机角度与电机 duty 直接显示。</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5a14 14 0 0 1 19 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/></svg>
+            </div>
+            <h3 class="t-title card__title">无线链路与断链保护</h3>
+            <span class="eyebrow card__eyebrow">Radio link</span>
+            <p class="card__body">250 kbps / 25 Hz 链路，初始化后回读寄存器校验；150 ms 收不到控制帧就把控制量清零，避免断链后按最后一帧继续动作。配套手柄固件与车体固件同版提供、必须成对升级。</p>
+          </div>
+        </div>
+
+        <div class="btn-row statement__grid">
+          <a class="btn btn--secondary btn--sm" href="https://github.com/louqingjie/PIE-Block/blob/main/docs/releases/1.10.0.md" target="_blank" rel="noopener">1.10.0 发版说明</a>
+          <a class="btn btn--secondary btn--sm" href="https://github.com/louqingjie/PIE-Block/releases" target="_blank" rel="noopener">全部发版记录</a>
         </div>
       </div>
     </section>
@@ -174,8 +218,8 @@
               <p>向导按机器人结构分页：遥控器与底盘、云台与拨弹、控制与摩擦轮。引脚分配、通道号、速度、按键用途都是带范围提示的字段，改几个参数就能适配另一套硬件方案。</p>
               <ul class="detail__points">
                 <li>步兵 6 步、工程 7 步、调试 4 步、音乐 4 步</li>
-                <li>字段带单位与建议区间，越界会即时提示</li>
-                <li>工程文件自动保存，跨页共享的配置在摘要页统一复核</li>
+                <li>字段带单位与建议区间，越界即时提示；底盘与云台灵敏度可调</li>
+                <li>工程文件 500ms 防抖自动保存，跨页共享的配置在摘要页统一复核</li>
               </ul>
             </div>
           </div>
@@ -190,7 +234,7 @@
             <span class="detail__index">02</span>
             <h3 class="t-heading2 detail__title">生成前先把问题拦下来</h3>
             <div class="detail__body">
-              <p>摘要页会把整份配置扫一遍：引脚是否被两个外设抢用、按键是否重复绑定、速度是否落在可用区间、摩擦轮占空比是否落在 500–800 内。</p>
+              <p>摘要页会把整份配置扫一遍：引脚是否被两个外设抢用、按键是否重复绑定、速度是否落在可用区间、摩擦轮占空比是否落在 500–800 内；工程项目的 1–4 组模式各自单独校验。</p>
               <ul class="detail__points">
                 <li>错误清零后才允许生成代码</li>
                 <li>警告给出具体的调参建议，而不是只报不合规</li>
@@ -212,9 +256,9 @@
               <p>前面填的每一项都会落到同一份 main.c 上：引脚与 PWM 角色、按键映射、速度区间按你的硬件方案展开，生成规则集中在一处，配置和代码一一对应。</p>
               <ul class="detail__points">
                 <li>只读实时生成，带行号与 C 语法高亮，可搜索、可整段复制</li>
-                <li>右侧是内置 SDCC 现场编译出的汇编，按源码行锚点与 C 语句逐句对照</li>
-                <li>一键导出 main.c，直接拿进 Keil 或其它工程</li>
-                <li>烧录需要 USB-HID，在桌面版完成</li>
+                <li>桌面版可切到「汇编」：内置 SDCC 现场构建后看 main.rst，地址、机器码、汇编与 C 锚点逐句对照</li>
+                <li>构建结果按内容哈希复用，库目标文件按工具链与固件指纹增量复用</li>
+                <li>一键导出 main.c，HEX 校验后导出；烧录需要 USB-HID，在桌面版完成</li>
               </ul>
             </div>
           </div>
@@ -229,11 +273,11 @@
             <span class="detail__index">04</span>
             <h3 class="t-heading2 detail__title">音乐也能烧进去</h3>
             <div class="detail__body">
-              <p>音乐项目提供原生钢琴卷帘：选择、画笔、删除、平移四种工具，吸附精度从 1/4 一直到三连音与 1/32。导入 MIDI 会自动挑出旋律轨道并提取主旋律，写完在应用内试听，再生成 P33 无源蜂鸣器的单音固件。</p>
+              <p>音乐项目提供原生钢琴卷帘：选择、画笔、删除、平移四种工具，吸附精度从 1/4 一直到三连音与 1/32。导入 MIDI 会自动挑出旋律轨道；写完在应用内试听，再生成 P33 无源蜂鸣器的单音固件。桌面版编译出的固件还会在 128×64 OLED 上滚动显示五线谱。</p>
               <ul class="detail__points">
-                <li>MIDI 导入导出，重叠音自动提取为单音主旋律</li>
-                <li>速度与拍号事件按 Tick 编排，支持循环预览</li>
-                <li>参考音符只读，选中后可提升为主旋律</li>
+                <li>MIDI 导入导出；重叠音符按「取高音 / 取低音 / 取最近音阶」裁决，也可让新音符打断</li>
+                <li>速度、拍号与 15 个调号按 Tick 编排，支持循环预览</li>
+                <li>Ctrl+A / C / V 全选与复制粘贴，多选后可整组平移；所有音符都可编辑、可发声</li>
               </ul>
             </div>
           </div>
@@ -268,7 +312,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">四轮底盘、云台轴、拨弹电机与摩擦轮一页配完，PWM 与引脚角色由配置自动推导。</p>
+            <p class="kind__note">四轮底盘、云台轴、拨弹电机与摩擦轮一页配完，PWM 与引脚角色由配置自动推导；摩擦轮按 500 启动、1000 ms 激活、±1 斜坡的安全栈控制。</p>
           </div>
 
           <div class="kind">
@@ -285,7 +329,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">支持 1–4 组独立控制模式，可为每组模式单独编排动作映射与切换按键。</p>
+            <p class="kind__note">1–4 组独立控制模式，每组单独编排动作映射与切换键；P60/P62/P64/P66/P74–P77/MP03/MP74 任一输出脚可作摩擦轮，多脚共享油门、各自配置满油上限。</p>
           </div>
 
           <div class="kind">
@@ -299,7 +343,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">固定的十路启停测试序列，按顺序验证电机与舵机接线，带默认 3 秒安全时长。</p>
+            <p class="kind__note">十路引脚的启停、排序与复制，序列跑完自动回到第 1 项循环执行，提示音逐项提示进度；摩擦轮测试项直接填目标占空比。</p>
           </div>
 
           <div class="kind">
@@ -313,7 +357,7 @@
               <span class="chip">生成代码</span>
               <span class="chip">烧录</span>
             </div>
-            <p class="kind__note">原生钢琴卷帘编排旋律，导入导出 MIDI，生成 P33 无源蜂鸣器的单音固件。</p>
+            <p class="kind__note">原生钢琴卷帘编排旋律，导入导出 MIDI，生成 P33 蜂鸣器单音固件；桌面版编译出的固件在 OLED 上滚动显示五线谱与调号。</p>
           </div>
         </div>
       </div>
@@ -324,28 +368,32 @@
       <div class="container">
         <div class="section__head section__head--start">
           <span class="badge"><span class="badge__inner">开始使用</span></span>
-          <h2 class="t-heading1">下载安装包或从源码构建</h2>
+          <h2 class="t-heading1">下载桌面版或从源码构建</h2>
         </div>
 
         <div class="start reveal">
           <div class="start__card">
             <div class="start__head">
-              <h3 class="t-heading2">下载安装包</h3>
-              <p class="t-caption t-description">Windows 10/11 x64。安装包已内置 SDCC C251 工具链与固件模板，装完就是完整开发环境，不需要另外配环境变量。</p>
+              <h3 class="t-heading2">下载桌面版</h3>
+              <p class="t-caption t-description">Windows 10/11 x64 与 Linux x64。两种包都内置 SDCC C251 工具链与固件模板，装完或解压即可编译、烧录，不需要另外配环境变量。单文件便携版与免安装 zip 在 Release 附件里；网页版只能配置与看 C 代码，汇编与烧录只在桌面版完成。</p>
             </div>
             <div class="start__cmd">
-              <code>PIEBlock-1.1.0-windows-setup.exe</code>
+              <code>PIEBlock-windows-setup.exe</code>
+            </div>
+            <div class="start__cmd">
+              <code>PIEBlock-linux-x64.tar.gz</code>
             </div>
             <div class="start__foot">
-              <a class="btn btn--primary btn--sm" href="https://github.com/louqingjie/PIE-Block/releases/latest/download/PIEBlock-windows-setup.exe" target="_blank" rel="noopener">从 GitHub 下载</a>
-              <a class="btn btn--secondary btn--sm" href="https://github.com/louqingjie/PIE-Block" target="_blank" rel="noopener">查看源码</a>
+              <a class="btn btn--primary btn--sm" href="https://github.com/louqingjie/PIE-Block/releases/latest/download/PIEBlock-windows-setup.exe" target="_blank" rel="noopener">下载 Windows 版</a>
+              <a class="btn btn--secondary btn--sm" href="https://github.com/louqingjie/PIE-Block/releases/latest/download/PIEBlock-linux-x64.tar.gz" target="_blank" rel="noopener">下载 Linux 版</a>
+              <a class="btn btn--secondary btn--sm" href="https://github.com/louqingjie/PIE-Block/releases" target="_blank" rel="noopener">其他产物</a>
             </div>
           </div>
 
           <div class="start__card">
             <div class="start__head">
               <h3 class="t-heading2">从源码构建</h3>
-              <p class="t-caption t-description">获取完整源码，配置好 Flutter 环境后构建 Windows 桌面版；仓库内同时包含 SDCC C251 工具链的构建与暂存脚本。</p>
+              <p class="t-caption t-description">获取完整源码，配置 Flutter stable 后构建桌面版；仓库内同时包含 SDCC C251 工具链的构建与暂存脚本。</p>
             </div>
             <div class="start__cmd">
               <code><span class="terminal__prompt">$</span>git clone https://github.com/louqingjie/PIE-Block.git</code>
@@ -355,14 +403,21 @@
               </button>
             </div>
             <div class="start__cmd">
-              <code><span class="terminal__prompt">$</span>flutter pub get &amp;&amp; flutter build windows</code>
-              <button class="start__copy" type="button" data-copy="flutter pub get &amp;&amp; flutter build windows" data-copy-label="已复制">
+              <code><span class="terminal__prompt">$</span>flutter pub get &amp;&amp; flutter build windows --release</code>
+              <button class="start__copy" type="button" data-copy="flutter pub get &amp;&amp; flutter build windows --release" data-copy-label="已复制">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                复制
+              </button>
+            </div>
+            <div class="start__cmd">
+              <code><span class="terminal__prompt">$</span>tools/prepare_sdcc_toolchain.sh &amp;&amp; flutter build linux --release</code>
+              <button class="start__copy" type="button" data-copy="tools/prepare_sdcc_toolchain.sh &amp;&amp; flutter build linux --release" data-copy-label="已复制">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 复制
               </button>
             </div>
             <div class="start__foot">
-              <span>需要 Flutter stable 与 Windows 桌面构建工具链</span>
+              <span>Windows 需要 Flutter stable 与桌面构建工具链；Linux 首次构建会先编译 sdcc-c251 子模块。</span>
             </div>
           </div>
         </div>
@@ -374,10 +429,11 @@
       <div class="closing__grid" aria-hidden="true"><canvas id="closing-grid"></canvas></div>
       <div class="container closing__inner">
         <h2 class="t-heading1">加入 PIE-Block 开源生态</h2>
-        <p class="t-body-loose closing__lead">PIE-Block 仍处于开发者预览阶段，工程格式与功能会随校内赛的实际使用持续迭代。欢迎在 Issue 里提需求、报问题，或者直接提交 Pull Request。</p>
+        <p class="t-body-loose closing__lead">PIE-Block 会随校内赛继续迭代：工程格式 23 可以直接打开 17–22 的旧工程，旧版打开新存档会明确提示升级、不会静默丢字段。欢迎在 Issue 里提需求、报问题，或者直接提交 Pull Request。</p>
         <div class="closing__actions">
           <a class="btn btn--primary" href="https://github.com/louqingjie/PIE-Block" target="_blank" rel="noopener">查看 GitHub</a>
           <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block/tree/main/docs" target="_blank" rel="noopener">项目文档</a>
+          <a class="btn btn--secondary" href="https://github.com/louqingjie/PIE-Block/releases" target="_blank" rel="noopener">发版记录</a>
         </div>
       </div>
     </section>
@@ -397,6 +453,7 @@
         <nav class="footer__links" aria-label="页脚导航">
           <a href="#start">下载</a>
           <a href="https://github.com/louqingjie/PIE-Block/tree/main/docs" target="_blank" rel="noopener">文档</a>
+          <a href="https://github.com/louqingjie/PIE-Block/releases" target="_blank" rel="noopener">发版记录</a>
           <a href="https://github.com/louqingjie/PIE-Block" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
