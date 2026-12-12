@@ -48,6 +48,7 @@ docs/                    分类文档（guides / reference / design / releases /
 skills/                  AI Agent 规程：配置 Skill 与排障 Skill（SKILL.md + references）
 book/                    面向大学生的教材（LaTeX 源码，见 book/README.md）
 m3e-demo/                桌面端 M3E UI 概念稿（Kotlin + Compose Multiplatform，独立 Gradle 工程，见 m3e-demo/README.md）
+pieblock-compose/        Flutter 桌面端的 Kotlin + Compose 全量迁移工程（见 pieblock-compose/README.md）
 ```
 
 Flutter UI 不包含生成规则。`pieblock_core` 是配置、检查和 C 代码生成的唯一实现；`pieblock_toolchain` 负责把生成的 C 编译成固件，并在构建结果里带回链接后的列表文件（`BuildResult.listing`）供「生成代码」页的汇编栏展示。

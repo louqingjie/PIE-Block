@@ -1,0 +1,8 @@
+.gradle/
+build/
+.kotlin/
+*.iml
+.idea/
+out/
+app/screenshots/*.mp4
+tools/acceptance/__pycache__/

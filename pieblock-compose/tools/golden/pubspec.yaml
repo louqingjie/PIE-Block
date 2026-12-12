@@ -1,0 +1,14 @@
+name: pieblock_compose_golden_tools
+description: 开发期 golden 生成工具（把 Flutter/Dart 实现作为 Kotlin 迁移的行为基准，不参与发布产物）。
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  pieblock_core:
+    path: ../../../packages/pieblock_core
+  pieblock_hid:
+    path: ../../../packages/pieblock_hid
+  pieblock_toolchain:
+    path: ../../../packages/pieblock_toolchain
