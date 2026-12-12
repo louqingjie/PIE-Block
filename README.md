@@ -117,6 +117,12 @@ curl -sI https://pieblock.asia/app/ | head -1  # 部署后应返回 200
 `wrangler deploy` 只会把静态文件传上去，线上的在线体验会一直是 404（2026-12 的
 线上事故就是这么发生的）。
 
+Cloudflare Worker 上的 **Git 自动构建已关闭**（Workers Builds 的“Disable builds”开关，
+2026-12-12）：它的 Deploy command 是 `npx wrangler deploy`，而 Cloudflare 的构建环境里
+没有本地构建出来的 `website/app/`，只要 push 一次 `main` 就会把线上的 `/app/` 刷成
+404。官网的发布只能走上面这条“本地构建 → 手动 `wrangler deploy` → 验证 `/app/` 200”
+的流程；改动 Worker 设置后记得再看一眼 `/app/` 是否仍可访问。
+
 ### 工作流区的界面截图
 
 `#flow` 区那 4 张图是**真实应用截图**，不是画的：`website/assets/shots/*.webp`，
