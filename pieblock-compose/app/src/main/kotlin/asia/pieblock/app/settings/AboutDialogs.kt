@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import asia.pieblock.ui.kit.AppDialog
 import asia.pieblock.ui.kit.ExpressiveButton
 import asia.pieblock.ui.kit.ExpressiveButtonVariant
-import asia.pieblock.ui.kit.PieBlockMark
+import asia.pieblock.ui.kit.WpieWordmark
 import asia.pieblock.ui.kit.VGap
 import asia.pieblock.ui.theme.AppSpacing
 
@@ -34,7 +34,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
         },
     ) {
         Column(Modifier.fillMaxWidth()) {
-            PieBlockMark(size = 56.dp)
+            WpieWordmark(height = 40.dp)
             VGap(AppSpacing.Lg)
             Text(
                 "PIE-Block Compose 0.1.0",

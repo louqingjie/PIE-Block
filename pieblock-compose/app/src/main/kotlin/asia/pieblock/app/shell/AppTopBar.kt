@@ -47,7 +47,7 @@ import asia.pieblock.ui.kit.IconActionButton
 import asia.pieblock.ui.kit.MenuEntry
 import asia.pieblock.ui.kit.MotionSchemeSwitch
 import asia.pieblock.ui.kit.NavPill
-import asia.pieblock.ui.kit.PieBlockMark
+import asia.pieblock.ui.kit.WpieWordmark
 import asia.pieblock.ui.kit.PieBlockDropdownMenu
 import asia.pieblock.ui.kit.PillTag
 import asia.pieblock.ui.kit.StatusBadge
@@ -74,7 +74,7 @@ fun AppTopBar(state: AppState, controller: AppController) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
         ) {
-            PieBlockMark(size = 36.dp)
+            WpieWordmark(height = 26.dp)
             Column {
                 Text("PIE-Block", style = MaterialTheme.typography.titleMediumEmphasized)
                 if (!compact) {

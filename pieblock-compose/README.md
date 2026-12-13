@@ -67,6 +67,19 @@ PIEBLOCK_COLOR_SEED='#02ACC0'
 PIEBLOCK_COLOR_CONTRAST=0.0
 ```
 
+## 品牌标识
+
+顶栏、首页、向导步骤栏与关于对话框使用官方 **W.PIE 词标**，不再使用占位的
+「cookie + P」标记。词标来自仓库根 `assets/images/wpie-wordmark-light.png` /
+`wpie-wordmark-dark.png` 的透明版本（已去背景，浅色为彩色、深色为白色单通道，
+两套裁切与 500×192 宽高比一致），复制到
+`ui-kit/src/main/resources/asia/pieblock/ui/kit/` 后由
+`WpieWordmark` 按主题自动切换。
+
+`assets/images/icon.png` 是珊瑚底色的方块启动图标（文字/图形带白底），不适合直接
+塞进 20–40dp 的界面标记里；界面标记使用上面已经处理好的透明词标。应用启动图标/
+安装包图标仍可使用 `icon.png`，待 jpackage 打包里程碑接入。
+
 ## 迁移状态（2026-12-13）
 
 本里程碑已完成桌面端迁移与验收：

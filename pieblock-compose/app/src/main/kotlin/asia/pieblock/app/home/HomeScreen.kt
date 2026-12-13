@@ -63,7 +63,7 @@ import asia.pieblock.ui.kit.ExpressiveCard
 import asia.pieblock.ui.kit.ExpressiveCardVariant
 import asia.pieblock.ui.kit.HGap
 import asia.pieblock.ui.kit.IconActionButton
-import asia.pieblock.ui.kit.PieBlockMark
+import asia.pieblock.ui.kit.WpieWordmark
 import asia.pieblock.ui.kit.PillTag
 import asia.pieblock.ui.kit.SectionHeader
 import asia.pieblock.ui.kit.ShapeBadge
@@ -255,7 +255,7 @@ private fun BrandPanel(modifier: Modifier = Modifier) {
         contentPadding = PaddingValues(AppSpacing.Xl),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PieBlockMark(size = AppSizes.BrandMark)
+            WpieWordmark(height = 30.dp)
             HGap(AppSpacing.Md)
             Column(Modifier.weight(1f)) {
                 Text("PIE-Block", style = MaterialTheme.typography.titleLargeEmphasized)

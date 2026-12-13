@@ -54,7 +54,7 @@ import asia.pieblock.ui.kit.ExpressiveButtonVariant
 import asia.pieblock.ui.kit.HGap
 import asia.pieblock.ui.kit.Hairline
 import asia.pieblock.ui.kit.InlineNote
-import asia.pieblock.ui.kit.PieBlockMark
+import asia.pieblock.ui.kit.WpieWordmark
 import asia.pieblock.ui.kit.PillTag
 import asia.pieblock.ui.kit.StatusBadge
 import asia.pieblock.ui.kit.StepRail
@@ -461,7 +461,7 @@ private fun WizardRailFooter(kind: ProjectKind) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
     ) {
-        PieBlockMark(size = 30.dp)
+        WpieWordmark(height = 22.dp)
         Column {
             Text("PIE-Block", style = MaterialTheme.typography.labelMedium)
             Text(
