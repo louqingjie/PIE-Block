@@ -35,6 +35,38 @@ cd pieblock-compose
 
 详细模块划分、并行任务边界与 API 约定见 [`ARCHITECTURE.md`](ARCHITECTURE.md)。
 
+## 动态配色（Material You / M3E）
+
+设置 →「动态配色」提供四档配色来源，改动立即生效并写入 `settings.json`：
+
+| 来源 | 取色方式 | 回退 |
+|---|---|---|
+| 品牌（默认） | 品牌青蓝作为唯一 seed，生成整套 M3 色板；珊瑚只保留在 logo/插画 | — |
+| 壁纸 | 读取当前桌面壁纸 → MCU `QuantizerCelebi` + `Score` 取种 | 系统强调色 → 品牌 |
+| 系统色 | Windows/GNOME/KDE 的系统强调色 | 品牌 |
+| 自选 | 设置里的 `#RRGGBB` 种子（含预设色板） | 品牌 |
+
+同一来源可选择 M3 色板风格（`Expressive` / `TonalSpot` / `Fidelity` /
+`Content` / `Monochrome`）并调整对比度。桌面端没有 Android 的系统级动态色
+API，壁纸取色由 `app/platform/WallpaperTheme.kt` 自行完成：Windows 读
+`HKCU\Control Panel\Desktop`（幻灯片回退 `TranscodedWallpaper`），Linux 读
+GNOME `gsettings` / KDE `kwinrc`，macOS 暂只支持系统强调色。壁纸模式每 15 秒
+检查一次壁纸签名，变化后自动重新取色；取色失败不会阻塞 UI。
+
+色板生成用 JVM 版 Material Color Utilities
+（`com.materialkolor:material-color-utilities-jvm:6.1.0`，`ui-kit` 依赖），
+`ui-kit` 的 `materialDynamicColorScheme()` 负责把 MCU 角色映射为 Compose
+`ColorScheme`。Logo/品牌插画仍用固定 `BrandColors.Cyan/Coral`，不随主题旋转。
+
+开发/截图钩子（不设置时不生效）：
+
+```bash
+PIEBLOCK_COLOR_SOURCE=brand|wallpaper|system_accent|seed
+PIEBLOCK_COLOR_STYLE=expressive|tonal_spot|fidelity|content|monochrome
+PIEBLOCK_COLOR_SEED='#02ACC0'
+PIEBLOCK_COLOR_CONTRAST=0.0
+```
+
 ## 迁移状态（2026-12-13）
 
 本里程碑已完成桌面端迁移与验收：
@@ -48,7 +80,7 @@ cd pieblock-compose
   真机未验证）。
 - **CLI**：`cli/` 的 describe/validate/codegen/propose 与 Dart CLI 逐字节一致；
   `tools/acceptance/run.sh` 30/30 通过（9 fixtures + 4 模板 + 17 golden 文档）。
-- **UI**：M3E 主题与 ui-kit（53 tests）、应用外壳/首页/设置/文件 IO/自动保存
+- **UI**：M3E 主题与 ui-kit（53 tests，含动态色板/壁纸取色 8 tests）、应用外壳/首页/设置/文件 IO/自动保存
   （62 tests）、步兵/工程/调试四类向导、钢琴卷帘 + MIDI + 谱面 + 蜂鸣器预览、
   生成代码/汇编 + 编译 + 烧录页、AI 提案横幅/差异确认/撤销；App 共 327 tests。
 - **验收**：4 个全新子智能体独立验收全部 PASS；全模块 clean build

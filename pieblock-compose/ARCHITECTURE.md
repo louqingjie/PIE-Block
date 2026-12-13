@@ -32,7 +32,7 @@ Dart 实现是行为基准。所有 Kotlin 行为必须用两套 oracle 验证�
 | `core-proposal` | `.proposed` 提案编解码、diff、错误码 | `proposal.dart` | `core-model` |
 | `toolchain` | SDCC/Keil 构建计划、编译后端、HEX/MAP 校验、产物缓存、列表文件解析、工具输出文案 | `packages/pieblock_toolchain/lib/src/**` | 无 |
 | `hid` | HID 协议、烧录状态机、传输抽象（JNA/native、假设备测试） | `packages/pieblock_hid/lib/src/**` | 无（JNA） |
-| `ui-kit` | M3E 主题、形状/动效令牌、通用组件、代码面板、步骤栏、对话框壳 | `lib/src/design/**`、`m3e-demo` | Compose |
+| `ui-kit` | M3E 主题、形状/动效令牌、通用组件、代码面板、步骤栏、对话框壳；动态色板（MCU → Compose `ColorScheme`） | `lib/src/design/**`、`m3e-demo` | Compose、material-color-utilities-jvm |
 | `app` | 窗口、导航、首页、向导（四类工程）、音乐编辑器、代码/汇编、烧录、提案横幅、设置 | `lib/src/**` | 全部 |
 | `cli` | `pieblock-cli` 契约：validate/codegen/propose/describe | `packages/pieblock_core/bin/pieblock.dart` | core-* |
 

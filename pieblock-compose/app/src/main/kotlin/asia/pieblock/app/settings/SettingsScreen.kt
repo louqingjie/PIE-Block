@@ -6,6 +6,7 @@
 package asia.pieblock.app.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -14,9 +15,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
@@ -31,13 +37,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import asia.pieblock.app.platform.AppPaths
+import asia.pieblock.app.platform.ColorSourcePreference
 import asia.pieblock.app.platform.MotionPreference
 import asia.pieblock.app.platform.RecentProjects
 import asia.pieblock.app.platform.ThemePreference
 import asia.pieblock.app.platform.ToolchainPaths
+import asia.pieblock.app.platform.colorSeedToHex
+import asia.pieblock.app.platform.parseColorSeed
+import asia.pieblock.app.platform.rememberResolvedTheme
 import asia.pieblock.app.shell.AppController
 import asia.pieblock.app.shell.AppState
 import asia.pieblock.ui.kit.ConfirmDialog
@@ -54,8 +67,11 @@ import asia.pieblock.ui.kit.PageHeader
 import asia.pieblock.ui.kit.PillTag
 import asia.pieblock.ui.kit.SectionHeader
 import asia.pieblock.ui.kit.VGap
+import asia.pieblock.ui.kit.ValueSlider
 import asia.pieblock.ui.theme.AppSpacing
+import asia.pieblock.ui.theme.DynamicSchemeStyle
 import asia.pieblock.ui.theme.StatusTone
+import asia.pieblock.ui.theme.isDarkScheme
 import java.awt.Desktop
 import java.nio.file.Path
 import kotlinx.coroutines.launch
@@ -145,6 +161,197 @@ fun SettingsScreen(state: AppState, controller: AppController) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+
+                SettingsSection(
+                    title = "动态配色",
+                    subtitle = "品牌 / 壁纸 / 系统色 / 自选；改动立即生效并写入设置文件",
+                ) {
+                    Text("配色来源", style = MaterialTheme.typography.labelLargeEmphasized)
+                    VGap(AppSpacing.Xs)
+                    Text(
+                        settings.colorSource.description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    VGap(AppSpacing.Md)
+                    ConnectedButtonGroup(
+                        segments = ColorSourcePreference.entries.map { source ->
+                            ConnectedSegment(value = source, label = source.label)
+                        },
+                        selected = settings.colorSource,
+                        onSelect = controller::setColorSource,
+                    )
+
+                    VGap(AppSpacing.Xl)
+                    Hairline()
+                    VGap(AppSpacing.Lg)
+                    Text("M3 色板风格", style = MaterialTheme.typography.labelLargeEmphasized)
+                    VGap(AppSpacing.Xs)
+                    Text(
+                        settings.colorStyle.description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    VGap(AppSpacing.Md)
+                    ConnectedButtonGroup(
+                        segments = DynamicSchemeStyle.entries.map { style ->
+                            ConnectedSegment(value = style, label = style.label)
+                        },
+                        selected = settings.colorStyle,
+                        onSelect = controller::setColorStyle,
+                    )
+
+                    if (settings.colorSource == ColorSourcePreference.Seed) {
+                        VGap(AppSpacing.Xl)
+                        Hairline()
+                        VGap(AppSpacing.Lg)
+                        Text("自选种子", style = MaterialTheme.typography.labelLargeEmphasized)
+                        VGap(AppSpacing.Xs)
+                        Text(
+                            "挑一个预设，或输入 #RRGGBB；整套色板会自动生成，不需要手填 40 个角色。",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        VGap(AppSpacing.Md)
+                        val presets = listOf(
+                            0xFF02ACC0.toInt() to "品牌青蓝",
+                            0xFFEF685D.toInt() to "珊瑚",
+                            0xFF6750A4.toInt() to "紫",
+                            0xFF386A20.toInt() to "绿",
+                            0xFFFF8A00.toInt() to "橙",
+                            0xFFB3261E.toInt() to "砖红",
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm)) {
+                            presets.forEach { (argb, label) ->
+                                val selected = settings.colorSeedArgb == argb
+                                Box(
+                                    Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(argb))
+                                        .border(
+                                            width = if (selected) 2.dp else 1.dp,
+                                            color = if (selected) {
+                                                MaterialTheme.colorScheme.primary
+                                            } else {
+                                                MaterialTheme.colorScheme.outlineVariant
+                                            },
+                                            shape = CircleShape,
+                                        )
+                                        .clickable { controller.setColorSeed(argb) },
+                                )
+                            }
+                        }
+                        VGap(AppSpacing.Sm)
+                        var seedText by remember(settings.colorSeedArgb) {
+                            mutableStateOf(colorSeedToHex(settings.colorSeedArgb))
+                        }
+                        LabeledField(
+                            label = "种子色（HEX）",
+                            value = seedText,
+                            onValueChange = { text ->
+                                seedText = text
+                                parseColorSeed(text)?.let(controller::setColorSeed)
+                            },
+                            supporting = "支持 #RRGGBB、#AARRGGBB 或 0xAARRGGBB；输入非法时保留上一次有效值",
+                            suffix = "HEX",
+                        )
+                    }
+
+                    VGap(AppSpacing.Xl)
+                    Hairline()
+                    VGap(AppSpacing.Lg)
+                    ValueSlider(
+                        title = "对比度",
+                        value = settings.colorContrast.toFloat(),
+                        range = -1f..1f,
+                        onValueChange = { controller.setColorContrast(it.toDouble()) },
+                        steps = 4,
+                        format = { value ->
+                            if (kotlin.math.abs(value) < 0.05) "标准" else "%+.2f".format(value)
+                        },
+                    )
+                    VGap(AppSpacing.Xs)
+                    Text(
+                        "负值更柔和，正值更强调对比；M3 的无障碍对比度下限仍由角色配色保证。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+
+                    VGap(AppSpacing.Xl)
+                    Hairline()
+                    VGap(AppSpacing.Lg)
+                    val resolved = rememberResolvedTheme(
+                        settings = settings,
+                        dark = MaterialTheme.colorScheme.isDarkScheme(),
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
+                    ) {
+                        Text(
+                            "当前取色",
+                            style = MaterialTheme.typography.labelLargeEmphasized,
+                        )
+                        Box(
+                            Modifier
+                                .size(18.dp)
+                                .clip(CircleShape)
+                                .background(Color(resolved.seed.argb)),
+                        )
+                        Text(
+                            "${resolved.seed.sourceLabel} · ${resolved.seed.hex}",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        if (settings.colorSource == ColorSourcePreference.Wallpaper ||
+                            settings.colorSource == ColorSourcePreference.SystemAccent
+                        ) {
+                            ExpressiveButton(
+                                text = "重新取色",
+                                onClick = controller::refreshDynamicTheme,
+                                variant = ExpressiveButtonVariant.Outlined,
+                            )
+                        }
+                    }
+                    resolved.seed.detail?.let { detail ->
+                        VGap(AppSpacing.Xs)
+                        Text(
+                            detail,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    VGap(AppSpacing.Md)
+                    Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm)) {
+                        listOf(
+                            "primary" to resolved.scheme.primary,
+                            "secondary" to resolved.scheme.secondary,
+                            "tertiary" to resolved.scheme.tertiary,
+                            "error" to resolved.scheme.error,
+                            "surface" to resolved.scheme.surface,
+                        ).forEach { (name, color) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Box(
+                                    Modifier
+                                        .widthIn(min = 64.dp)
+                                        .size(width = 64.dp, height = 26.dp)
+                                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
+                                        .background(color)
+                                        .border(
+                                            1.dp,
+                                            MaterialTheme.colorScheme.outlineVariant,
+                                            androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                                        ),
+                                )
+                                Text(
+                                    name,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
                 }
 
                 SettingsSection(

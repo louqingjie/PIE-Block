@@ -24,10 +24,11 @@ import androidx.compose.ui.graphics.Color
 fun PieBlockTheme(
     dark: Boolean = isSystemInDarkTheme(),
     expressiveMotion: Boolean = true,
+    colorScheme: ColorScheme? = null,
     content: @Composable () -> Unit,
 ) {
     MaterialExpressiveTheme(
-        colorScheme = if (dark) pieBlockDarkColorScheme() else pieBlockLightColorScheme(),
+        colorScheme = colorScheme ?: if (dark) pieBlockDarkColorScheme() else pieBlockLightColorScheme(),
         motionScheme = if (expressiveMotion) MotionScheme.expressive() else MotionScheme.standard(),
         shapes = AppShapes,
         typography = pieBlockTypography(),

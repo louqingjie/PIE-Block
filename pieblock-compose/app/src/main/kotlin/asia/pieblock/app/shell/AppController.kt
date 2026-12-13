@@ -7,6 +7,7 @@ import asia.pieblock.app.navigation.AppRoute
 import asia.pieblock.app.platform.AppPaths
 import asia.pieblock.app.platform.AppSettings
 import asia.pieblock.app.platform.AutoSaveScheduler
+import asia.pieblock.app.platform.ColorSourcePreference
 import asia.pieblock.app.platform.MotionPreference
 import asia.pieblock.app.platform.ProjectFileDialogs
 import asia.pieblock.app.platform.ProjectFiles
@@ -156,6 +157,44 @@ class AppController(
         settingsTouched = true
         state = state.copy(settings = state.settings.copy(motion = preference))
         persistSettingsSoon()
+    }
+
+    /** 设置动态配色来源（品牌 / 壁纸 / 系统色 / 自选）。 */
+    fun setColorSource(source: ColorSourcePreference) {
+        if (state.settings.colorSource == source) return
+        settingsTouched = true
+        state = state.copy(settings = state.settings.copy(colorSource = source))
+        persistSettingsSoon()
+    }
+
+    /** 设置 M3 动态色板风格（Expressive / TonalSpot / Fidelity / Content / Monochrome）。 */
+    fun setColorStyle(style: asia.pieblock.ui.theme.DynamicSchemeStyle) {
+        if (state.settings.colorStyle == style) return
+        settingsTouched = true
+        state = state.copy(settings = state.settings.copy(colorStyle = style))
+        persistSettingsSoon()
+    }
+
+    /** 设置自选种子色（0xAARRGGBB）。 */
+    fun setColorSeed(argb: Int) {
+        if (state.settings.colorSeedArgb == argb) return
+        settingsTouched = true
+        state = state.copy(settings = state.settings.copy(colorSeedArgb = argb))
+        persistSettingsSoon()
+    }
+
+    /** 设置动态配色对比度（-1.0…1.0，0 为标准）。 */
+    fun setColorContrast(value: Double) {
+        val next = value.coerceIn(-1.0, 1.0)
+        if (state.settings.colorContrast == next) return
+        settingsTouched = true
+        state = state.copy(settings = state.settings.copy(colorContrast = next))
+        persistSettingsSoon()
+    }
+
+    /** 强制重新解析动态配色（壁纸变化或用户点「重新取色」）。 */
+    fun refreshDynamicTheme() {
+        state = state.copy(themeRevision = state.themeRevision + 1)
     }
 
     /** 更新工具链路径（占位设置，部署任务接入后消费）。 */

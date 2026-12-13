@@ -44,7 +44,8 @@ data class AppError(
  * @property stepIndex 当前向导步骤下标（对应 [WizardSteps.steps]）。
  * @property maxVisitedStep 已访问的最大步骤下标（步骤栏解锁用）。
  * @property saveStatus 保存状态。
- * @property settings 应用设置（主题/动效/工具链/最近工程/窗口）。
+ * @property settings 应用设置（主题/动效/动态配色/工具链/最近工程/窗口）。
+ * @property themeRevision 动态配色刷新计数（壁纸变化/手动取色时递增，仅作重组信号）。
  * @property message 顶部内联提示（成功/警告信息，非阻断）。
  * @property error 模态错误（阻断操作，需用户关闭）。
  * @property busy 是否正在执行打开/保存等耗时操作。
@@ -57,6 +58,7 @@ data class AppState(
     val maxVisitedStep: Int = 0,
     val saveStatus: SaveStatus = SaveStatus.Idle,
     val settings: AppSettings = AppSettings.DEFAULT,
+    val themeRevision: Int = 0,
     val message: String? = null,
     val error: AppError? = null,
     val busy: Boolean = false,

@@ -23,7 +23,10 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import asia.pieblock.app.navigation.AppRoute
+import asia.pieblock.app.platform.ColorSourcePreference
 import asia.pieblock.app.platform.MotionPreference
+import asia.pieblock.app.platform.parseColorSeed
+import asia.pieblock.app.platform.rememberResolvedTheme
 import asia.pieblock.app.platform.ThemePreference
 import asia.pieblock.app.platform.WindowSettings
 import asia.pieblock.app.shell.AppController
@@ -97,9 +100,15 @@ fun main() = application {
             ThemePreference.Light -> false
             ThemePreference.Dark -> true
         }
+        val resolvedTheme = rememberResolvedTheme(
+            settings = settings,
+            dark = dark,
+            revision = controller.state.themeRevision,
+        )
         PieBlockTheme(
             dark = dark,
             expressiveMotion = settings.motion == MotionPreference.Expressive,
+            colorScheme = resolvedTheme.scheme,
         ) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 AppShell(controller, screens)
@@ -117,6 +126,16 @@ fun main() = application {
  * 生产环境不设置这两个变量时没有任何副作用（也不读文件）。
  */
 private suspend fun applyStartupOverrides(controller: AppController) {
+    // 动态配色截图/调试钩子：不设置时沿用设置文件里的值。
+    System.getenv("PIEBLOCK_COLOR_SOURCE")?.trim()?.takeIf { it.isNotEmpty() }?.let {
+        controller.setColorSource(ColorSourcePreference.fromWire(it))
+    }
+    System.getenv("PIEBLOCK_COLOR_STYLE")?.trim()?.takeIf { it.isNotEmpty() }?.let {
+        controller.setColorStyle(asia.pieblock.ui.theme.DynamicSchemeStyle.fromWire(it))
+    }
+    parseColorSeed(System.getenv("PIEBLOCK_COLOR_SEED"))?.let(controller::setColorSeed)
+    System.getenv("PIEBLOCK_COLOR_CONTRAST")?.trim()?.toDoubleOrNull()?.let(controller::setColorContrast)
+
     System.getenv("PIEBLOCK_OPEN_PROJECT")?.takeIf { it.isNotBlank() }?.let { rawPath ->
         runCatching { Path.of(rawPath) }.getOrNull()?.let { path ->
             controller.openProject(path)
