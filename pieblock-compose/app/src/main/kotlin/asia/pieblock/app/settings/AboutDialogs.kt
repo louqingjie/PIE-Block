@@ -6,13 +6,16 @@
 package asia.pieblock.app.settings
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import asia.pieblock.ui.kit.AppDialog
+import asia.pieblock.ui.kit.CnuWordmark
 import asia.pieblock.ui.kit.ExpressiveButton
 import asia.pieblock.ui.kit.ExpressiveButtonVariant
 import asia.pieblock.ui.kit.WpieWordmark
@@ -55,6 +58,24 @@ fun AboutDialog(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            VGap(AppSpacing.Lg)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(AppSpacing.Md),
+            ) {
+                CnuWordmark(height = 22.dp)
+                Column {
+                    Text(
+                        "首都师范大学",
+                        style = MaterialTheme.typography.labelLargeEmphasized,
+                    )
+                    Text(
+                        "学生创新实验室 · W.PIE",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
     }
 }

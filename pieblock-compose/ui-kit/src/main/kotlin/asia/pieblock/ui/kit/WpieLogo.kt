@@ -19,6 +19,9 @@ import org.jetbrains.skia.Image as SkiaImage
 /** W.PIE 词标的原始宽高比（500×192）。 */
 private const val WORDMARK_ASPECT = 500f / 192f
 
+/** 首都师范大学书法字标的宽高比（2353×388）。 */
+private const val CNU_ASPECT = 2353f / 388f
+
 /**
  * 官方 W.PIE 标识的透明词标资源（已去除背景/白底，由仓库
  * `assets/images/wpie-wordmark-*.png` 生成）。
@@ -33,6 +36,25 @@ internal object WpieBrandAssets {
         runCatching {
             val name = if (dark) "wpie-wordmark-dark.png" else "wpie-wordmark-light.png"
             val bytes = WpieBrandAssets::class.java
+                .getResourceAsStream("/asia/pieblock/ui/kit/$name")
+                ?.use { it.readBytes() }
+                ?: return@runCatching null
+            SkiaImage.makeFromEncoded(bytes).toComposeImageBitmap()
+        }.getOrNull()
+    }
+}
+
+/**
+ * 首都师范大学书法字标资源：浅色主题用蓝色（`cnu-blue.png`），
+ * 深色主题用白色（`cnu-white.png`）；两者同为 2353×388 透明图。
+ */
+internal object CnuBrandAssets {
+    private val cache = mutableMapOf<Boolean, ImageBitmap?>()
+
+    fun wordmark(dark: Boolean): ImageBitmap? = cache.getOrPut(dark) {
+        runCatching {
+            val name = if (dark) "cnu-white.png" else "cnu-blue.png"
+            val bytes = CnuBrandAssets::class.java
                 .getResourceAsStream("/asia/pieblock/ui/kit/$name")
                 ?.use { it.readBytes() }
                 ?: return@runCatching null
@@ -63,6 +85,33 @@ fun WpieWordmark(
         bitmap = bitmap,
         contentDescription = contentDescription,
         modifier = modifier.size(width = height * WORDMARK_ASPECT, height = height),
+        contentScale = ContentScale.Fit,
+        filterQuality = FilterQuality.High,
+    )
+}
+
+/**
+ * 首都师范大学书法字标（简称「首师大」），用于关于对话框与首页页脚的机构署名。
+ *
+ * @param height 字标显示高度；宽度按官方 2353×388 宽高比自动计算。
+ * @param contentDescription 无障碍标签；默认「首都师范大学」。
+ */
+@Composable
+fun CnuWordmark(
+    modifier: Modifier = Modifier,
+    height: Dp = 20.dp,
+    contentDescription: String? = "首都师范大学",
+) {
+    val dark = isPieBlockDark()
+    val bitmap = remember(dark) { CnuBrandAssets.wordmark(dark) }
+    if (bitmap == null) {
+        Text("首都师范大学", style = MaterialTheme.typography.labelLargeEmphasized, modifier = modifier)
+        return
+    }
+    Image(
+        bitmap = bitmap,
+        contentDescription = contentDescription,
+        modifier = modifier.size(width = height * CNU_ASPECT, height = height),
         contentScale = ContentScale.Fit,
         filterQuality = FilterQuality.High,
     )

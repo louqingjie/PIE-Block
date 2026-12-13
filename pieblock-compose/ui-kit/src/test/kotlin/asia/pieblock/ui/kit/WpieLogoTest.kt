@@ -17,4 +17,14 @@ class WpieLogoTest {
         assertTrue(light.width.toFloat() / light.height > 2.4f)
         assertTrue(dark.width.toFloat() / dark.height > 2.4f)
     }
+
+    @Test
+    fun cnuWordmarkAssetsLoadForBothThemes() {
+        val blue = CnuBrandAssets.wordmark(dark = false)
+        val white = CnuBrandAssets.wordmark(dark = true)
+        assertNotNull(blue, "浅色主题首师大字标应可解码")
+        assertNotNull(white, "深色主题首师大字标应可解码")
+        assertTrue(blue.width.toFloat() / blue.height > 5.5f)
+        assertTrue(white.width.toFloat() / white.height > 5.5f)
+    }
 }

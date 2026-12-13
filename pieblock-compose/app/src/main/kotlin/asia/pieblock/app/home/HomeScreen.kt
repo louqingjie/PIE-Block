@@ -56,6 +56,7 @@ import asia.pieblock.app.shell.AppState
 import asia.pieblock.app.shell.SaveStatus
 import asia.pieblock.core.model.ProjectKind
 import asia.pieblock.ui.kit.ConfirmDialog
+import asia.pieblock.ui.kit.CnuWordmark
 import asia.pieblock.ui.kit.EmptyState
 import asia.pieblock.ui.kit.ExpressiveButton
 import asia.pieblock.ui.kit.ExpressiveButtonVariant
@@ -134,14 +135,21 @@ fun HomeScreen(state: AppState, controller: AppController) {
                         onNewProject = { newProjectKind = ProjectKind.Infantry },
                     )
                     VGap(AppSpacing.Xxxl)
-                    Text(
-                        text = "PIE-Block Compose 0.1.0 · 工程格式 23（兼容读取 17–23）· " +
-                            "Material 3 Expressive · 离线运行，无账号依赖",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                    )
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        CnuWordmark(height = 18.dp)
+                        VGap(AppSpacing.Sm)
+                        Text(
+                            text = "PIE-Block Compose 0.1.0 · 工程格式 23（兼容读取 17–23）· " +
+                                "Material 3 Expressive · 离线运行，无账号依赖",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
             }
             NewProjectFabMenu(
